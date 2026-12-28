@@ -28,11 +28,5 @@ if(TARGET Catch2::Catch2WithMain)
             Catch2::Catch2WithMain
     )
 
-    include(${RETRO_DIR}/external/catch2/extras/Catch.cmake)
-    catch_discover_tests(retronomicon-conversation-tests)
-
-    add_custom_command(TARGET retronomicon-conversation-tests POST_BUILD
-        COMMAND retronomicon-conversation-tests
-        COMMENT "Running retronomicon-conversation tests..."
-    )
+    retronomicon_register_tests(retronomicon-conversation-tests)
 endif()
