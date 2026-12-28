@@ -74,10 +74,10 @@ Use `~/Desktop/project-yuzu` as the reference for current behavior:
 
 ## Current Graphical State
 
-The stale graphical scene, textbox component, and character module loader files
-under `include/retronomicon/lib/conversation/` and `src/lib/conversation/` are
-kept for reference but are not part of the current CMake target. Do not add them
-back to the build without migrating them to the current core interfaces.
+The last revision with the graphical scene, textbox and character loader is
+`28cb4f4`. Some legacy sandbox files still include headers under
+`include/retronomicon/lib/conversation/`. Build new adapters on the public
+data API. The library and tests are defined in `src/CMakeLists.txt`.
 
 Use the workspace `examples/conversation-console` target as the active data
 contract example. It parses the same conversation JSON, validates links, and

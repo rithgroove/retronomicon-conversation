@@ -2,23 +2,27 @@
 
 ## Project Structure & Module Organization
 
-`retronomicon-conversation` is the visual-novel/conversation module for the base engine. Public headers live in `include/retronomicon/lib/conversation/`. Implementations are in `src/lib/conversation/`, with `data/` for nodes, choices, speakers, and actions, `input/` for input components, and loader/scene/textbox code at the module root. It is usually built by the workspace root after `retronomicon`.
+The conversation module loads and validates JSON and tracks dialogue choices and traversal. Put public headers in `include/retronomicon/conversation/` and implementations in `src/conversation/`. The library and tests are defined in `src/CMakeLists.txt`. Keep rendering, input and sound in adapters outside the data module.
 
 ## Build, Test, and Development Commands
 
-- From the workspace root, run `./build-sandbox.sh` to build the module with the engine and sandbox.
-- Use `cmake -S . -B build` and `cmake --build build` at the workspace root for manual builds.
-- Run `./play.sh` at the workspace root to check dialogue behavior in the sandbox.
+Run these commands from the workspace root.
 
-The module links against `retronomicon` and `nlohmann_json::nlohmann_json`; do not add duplicate dependency copies unless making a standalone build path.
+```sh
+cmake -S . -B build
+cmake --build build --target retronomicon-conversation-tests conversation-console
+./build/bin/conversation-console
+```
+
+The module links against `retronomicon` and `nlohmann_json::nlohmann_json`.
 
 ## Coding Style & Naming Conventions
 
-Use C++17 and existing naming. Files use lowercase snake case, for example `conversation_loader.cpp` and `vn_textbox_component.h`. Types use PascalCase (`ConversationNode`); functions and variables use lower camelCase (`loadFromJSON`, `nodeData`). Keep JSON parsing defensive and return `nullptr` or clear errors for invalid input.
+Use C++17 and lowercase snake case filenames such as `conversation_loader.cpp`. Use PascalCase for types and lower camelCase for functions and variables, for example `ConversationLoader::loadFromString`.
 
 ## Testing Guidelines
 
-No module-local tests are currently defined. Add Catch2 tests as `test_*.cpp` if introducing parser or state-machine changes. Focus on JSON loading from strings, missing fields, choice transitions, and action parsing. Always verify with the workspace build and, when assets change, sandbox playback.
+Add Catch2 cases in `tests/test_conversation_loader.cpp` for parsing, validation, choice transitions and actions. Check the console traversal when changing assets.
 
 ## Commit & Pull Request Guidelines
 
